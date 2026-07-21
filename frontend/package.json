@@ -1,0 +1,22 @@
+{
+  "name": "cloud-fragments-frontend",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Cloud Fragments Single Page Application Web Client (Parcel + OIDC Cognito)",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "parcel index.html --open"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ashussein1/cloud-fragments-microservice-app.git"
+  },
+  "author": "Abbas Hussein <ashussein1>",
+  "license": "MIT",
+  "devDependencies": {
+    "parcel": "^2.16.4"
+  },
+  "dependencies": {
+    "oidc-client-ts": "^3.4.1"
+  }
+}

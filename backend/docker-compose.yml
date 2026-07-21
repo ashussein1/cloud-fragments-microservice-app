@@ -1,0 +1,39 @@
+services:
+  fragments:
+    init: true
+    build: .
+    environment:
+      - NODE_ENV=development
+      - API_URL=http://localhost:8080
+      - HTPASSWD_FILE=tests/.htpasswd
+      - LOG_LEVEL=${LOG_LEVEL:-debug}
+      # Fake AWS Credentials for Local Development
+      - AWS_ACCESS_KEY_ID=test
+      - AWS_SECRET_ACCESS_KEY=test
+      # S3 Local Setup
+      - AWS_S3_ENDPOINT_URL=http://localstack:4566
+      - AWS_S3_BUCKET_NAME=${AWS_S3_BUCKET_NAME:-fragments}
+      # DynamoDB Local Setup
+      - AWS_DYNAMODB_ENDPOINT_URL=http://dynamodb-local:8000
+      - AWS_DYNAMODB_TABLE_NAME=${AWS_DYNAMODB_TABLE_NAME:-fragments}
+      # General AWS Setup
+      - AWS_REGION=us-east-1
+    ports:
+      - '8080:8080'
+
+  # 2. Fake DynamoDB Database (Runs in memory)
+  dynamodb-local:
+    image: amazon/dynamodb-local
+    ports:
+      - '8000:8000'
+    command: ['-jar', 'DynamoDBLocal.jar', '-inMemory']
+
+  # 3. Fake AWS S3 Storage (LocalStack)
+  localstack:
+    image: localstack/localstack:2.1.0
+    platform: linux/amd64
+    ports:
+      - '4566:4566'
+    environment:
+      - SERVICES=s3
+      - DEFAULT_REGION=us-east-2

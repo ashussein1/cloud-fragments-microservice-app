@@ -1,0 +1,39 @@
+{
+  "family": "fragments",
+  "executionRoleArn": "arn:aws:iam::021034520924:role/LabRole",
+  "taskRoleArn": "arn:aws:iam::021034520924:role/LabRole",
+  "networkMode": "awsvpc",
+  "requiresCompatibilities": ["FARGATE"],
+  "cpu": "256",
+  "memory": "512",
+  "containerDefinitions": [
+    {
+      "name": "fragments",
+      "image": "fragments:latest",
+      "essential": true,
+      "portMappings": [
+        {
+          "containerPort": 8080,
+          "hostPort": 8080,
+          "protocol": "tcp"
+        }
+      ],
+      "environment": [
+        { "name": "PORT", "value": "8080" },
+        { "name": "AWS_S3_BUCKET_NAME", "value": "abbas-fragments" },
+        { "name": "AWS_REGION", "value": "us-east-2" },
+        { "name": "AWS_COGNITO_POOL_ID", "value": "us-east-2_EYJbNpyWP" },
+        { "name": "AWS_COGNITO_CLIENT_ID", "value": "1i5ic3fqkt161ffqr2gi6d5c09" }
+      ],
+      "logConfiguration": {
+        "logDriver": "awslogs",
+        "options": {
+          "awslogs-group": "/ecs/fragments",
+          "awslogs-region": "us-east-2",
+          "awslogs-stream-prefix": "ecs",
+          "awslogs-create-group": "true"
+        }
+      }
+    }
+  ]
+}
